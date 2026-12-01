@@ -7,3 +7,5 @@ function najskuplji(lista) {
 	}
 	return najskupljaRadnja;
 }
+
+export default najskuplji;
