@@ -4,7 +4,7 @@ let redovi = "";
 let cenovnik = [];
 
 try {
-	let informacije = readFileSync("./podaci/cene_proizvoda_Lidlasfa.csv", "utf-8");
+	let informacije = readFileSync("./podaci/cene_proizvoda_Lidl.csv", "utf-8");
 	redovi = informacije.split("\n");
 
 	cenovnik = redovi.filter(function (red) {
@@ -21,8 +21,9 @@ const objCenovnik = cenovnik.map(function (red) {
 	return { naziv: kolone[2], barkod: kolone[4], cena: Number(kolone[8]) };
 });
 
-ispravni = cenovnik.filter(function (red) {
-	const kolone = red.split(";");
+const ispravni = objCenovnik.filter(function (proizvod) {
+	return proizvod.cena > 0;
 });
 
 console.log(objCenovnik.length);
+console.log(ispravni.length);
