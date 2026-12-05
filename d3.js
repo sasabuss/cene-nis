@@ -4,6 +4,8 @@ const informacije = readFileSync("./podaci/cene_proizvoda_Lidl.csv", "utf-8");
 
 const redovi = informacije.split("\n");
 
+console.log(redovi.length);
+
 const cenovnik = redovi.filter(function (red) {
 	const kolone = red.split(";");
 	return kolone[14] === "VAZECI_CENOVNIK";
@@ -16,4 +18,3 @@ const objCenovnik = cenovnik.map(function (red) {
 });
 
 console.log(objCenovnik.length);
-console.log(cenovnik.length);
